@@ -1,0 +1,60 @@
+### Business Module Tests
+
+@baseUrl = http://localhost:3001/api
+@token = eyJhbGciOiJFUzI1NiIsImtpZCI6ImUwMTM4ZTU1LWRlMTgtNDIyYS05ZGUzLTZjYTQ2MzVkMmU3YSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3huemVkbmVsa3Brb3dvbGRhdWVtLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiI3YmFjOTAwMi0wMjVlLTRhNDYtOWI1NC1kZjlhOTVjOGIzNWYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzY5OTgyNDgwLCJpYXQiOjE3Njk5Nzg4ODAsImVtYWlsIjoidGVzdEByZXNlcnZvLmFwcCIsInBob25lIjoiIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IlRlc3QgVXNlciJ9LCJyb2xlIjoiYXV0aGVudGljYXRlZCIsImFhbCI6ImFhbDEiLCJhbXIiOlt7Im1ldGhvZCI6InBhc3N3b3JkIiwidGltZXN0YW1wIjoxNzY5OTgyNDgwfV0sInNlc3Npb25faWQiOiIxMGQ0YjJjMy1kMjlkLTRhYTgtODA0Yi1kN2Y0MDI3MzE5MjMiLCJpc19hbm9ueW1vdXMiOmZhbHNlfQ.4o7S20Fl9aFS0o53VSy3Hm0yIJHPwB3PmKQ-G-CmSSemu3hybLxZ0G2b82yy4BpPT5pHJZ7I03ixzkSu4pW8_A
+
+### 1. Create Business (Auto Slug)
+POST {{baseUrl}}/businesses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Barbería El Clásico",
+  "description": "La mejor barbería de la ciudad"
+}
+
+### 2. Create Business (Manual Slug)
+POST {{baseUrl}}/businesses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Spa Relax",
+  "slug": "spa-relax-center"
+}
+
+### 3. Create Business (Duplicate Name - Auto Slug increment)
+POST {{baseUrl}}/businesses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Barbería El Clásico",
+  "description": "Sucursal Norte"
+}
+
+### 4. Get All My Businesses
+GET {{baseUrl}}/businesses
+Authorization: Bearer {{token}}
+
+### 5. Get Business By ID (Replace ID)
+GET {{baseUrl}}/businesses/<BUSINESS_ID>
+Authorization: Bearer {{token}}
+
+### 6. Update Business
+PATCH {{baseUrl}}/businesses/<BUSINESS_ID>
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "description": "Updated description",
+  "phone": "+504 9999-9999"
+}
+
+### 7. Soft Delete Business
+DELETE {{baseUrl}}/businesses/<BUSINESS_ID>
+Authorization: Bearer {{token}}
+
+### 8. Get Stats
+GET {{baseUrl}}/businesses/<BUSINESS_ID>/stats
+Authorization: Bearer {{token}}

@@ -1,0 +1,31 @@
+### Reservo API - Manual Testing Script
+
+## Setup
+# Make sure server is running: bun run dev
+
+### 1. Test Health Endpoint
+GET http://localhost:3001/health
+
+### 2. Test Auth Endpoint WITHOUT Token (Should Return 401)
+GET http://localhost:3001/api/auth/me
+
+### 3. Get JWT Token from Supabase
+POST https://xnzednelkpkowoldauem.supabase.co/auth/v1/token?grant_type=password
+Content-Type: application/json
+apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhuemVkbmVsa3Brb3dvbGRhdWVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk4MTUyNzYsImV4cCI6MjA4NTM5MTI3Nn0.BdCCb4FMafCp_QCPGNUBMz58xPl4dilK8Wl_Fw11Kqk
+
+{
+  "email": "test@reservo.app",
+  "password": "Test123456!"
+}
+
+### 4. Test Auth Endpoint WITH Valid Token (Replace <ACCESS_TOKEN> with token from step 3)
+GET http://localhost:3001/api/auth/me
+Authorization: Bearer <ACCESS_TOKEN>
+
+### 5. Test Auth Endpoint WITH Invalid Token (Should Return 401)
+GET http://localhost:3001/api/auth/me
+Authorization: Bearer invalid-token-12345
+
+### 6. Test 404 Handler
+GET http://localhost:3001/api/nonexistent
