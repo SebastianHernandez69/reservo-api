@@ -3,6 +3,12 @@ import cors from 'cors'
 import helmet from 'helmet'
 import { authRoutes } from '@/modules/auth'
 import { businessRoutes } from '@/modules/business'
+import serviceRoutes from '@/modules/service'
+import businessHoursRoutes from '@/modules/business-hours'
+import appointmentsRoutes from '@/modules/appointments'
+import { availabilityRoutes } from '@/modules/availability'
+import { publicRoutes } from '@/modules/public'
+import { blockedTimesRoutes } from '@/modules/blocked-times'
 import { errorMiddleware } from '@/shared/middlewares/error.middleware'
 
 import swaggerUi from 'swagger-ui-express'
@@ -32,6 +38,12 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
 // API Routes
 app.use('/api/auth', authRoutes)
 app.use('/api/businesses', businessRoutes)
+app.use('/api/services', serviceRoutes)
+app.use('/api/business-hours', businessHoursRoutes)
+app.use('/api/appointments', appointmentsRoutes)
+app.use('/api/availability', availabilityRoutes)
+app.use('/api/public', publicRoutes)
+app.use('/api/blocked-times', blockedTimesRoutes)
 
 // 404 handler for undefined routes
 app.use((_req, res) => {
