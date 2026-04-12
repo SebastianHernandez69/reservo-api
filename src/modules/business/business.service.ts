@@ -25,7 +25,7 @@ export class BusinessService {
   async getById(id: string, ownerId: string) {
     const { data, error } = await this.repository.findById(id, ownerId)
 
-    if (error) {
+    if (error || !data) {
       throw new ApiError(404, 'Business not found')
     }
 
